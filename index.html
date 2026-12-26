@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Love Beyond Time</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Opening Screen -->
+    <div id="opening">
+
+        <div class="envelope-container">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <h2>For You ❤️</h2>
+                    <p>A collection of memories that time can never erase.</p>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+            </div>
+
+            <h1>A Love Beyond Time</h1>
+
+            <button id="openBtn">
+                Open My Memories ♡
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Website -->
+    <main id="website">
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="small-text">A MEMORY THAT LIVES FOREVER</p>
+
+                <div class="profile-frame">
+                    <img src="images/her-photo.jpg" alt="Her beautiful memory">
+                </div>
+
+                <h1>Kirusanththini</h1>
+
+                <p class="subtitle">
+                    Forever Loved, Never Forgotten.
+                </p>
+
+                <div class="divider">♡</div>
+
+                <p class="quote">
+                    "you are the love of my entire life."
+                </p>
+
+                <a href="#memories" class="main-btn">
+                    Explore Memories ↓
+                </a>
+
+            </div>
+
+            <div class="scroll-indicator">
+                SCROLL TO EXPLORE
+                <span>↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- Memories -->
+       
+<!-- OUR FOREVER GALLERY -->
+
+<section id="gallery" class="gallery-section">
+
+  <div class="gallery-heading">
+    <h2>Our Forever Gallery</h2>
+    <p>Every picture holds a beautiful memory.</p>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="admin-login">
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Enter Admin Password"
+    >
+
+    <button id="loginBtn" onclick="adminLogin()">
+      Unlock Gallery
+    </button>
+
+    <button id="logoutBtn"
+      onclick="adminLogout()"
+      style="display:none;">
+      Lock Gallery
+    </button>
+  </div>
+
+  <!-- Upload Area -->
+  <div id="uploadArea" style="display:none;">
+
+    <input
+      type="file"
+      id="imageUpload"
+      accept="image/*"
+      multiple
+    >
+
+    <button onclick="uploadImages()">
+      Add Photos ♡
+    </button>
+
+  </div>
+
+  <!-- Gallery Images -->
+  <div id="photoGallery" class="photo-gallery">
+  </div>
+
+</section>
+
+
+        <!-- Her Story -->
+        <section class="story section">
+
+            <p class="small-text">A LIFE FULL OF BEAUTY</p>
+
+            <h2>Her Story</h2>
+
+            <div class="story-box">
+
+                <p>
+                    she was in 2009.05.17 what a beautiful day in history 
+                    in since a kind she was a angle of her house a little nauty one.
+                    I meet her in my 6th grade not a brilliant kid but very joyful
+                    and kind hearted person she very friendly with everyone also with me
+                    and years pass mabye 8th grade we close to each other very best friends 
+                    in school. we share each others food, money, happiness, also sadness
+                    and after few month I had crush on her that crush transform into love
+                    I confess my emotion in 2024.08.14 in the school trip but she refuse 
+                    but never ignore me for a secend and 2025.03.06 I retry she say I say it 
+                    tomorro I was so furius to see wthat happins and she say yes 2025.03.10 
+                    I was in a heaven for a moment and we love each other so much some fight Some
+                    sadness infinite happiness and she is no more a wonderful book end in a heart broke
+                    2026.12.11
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Letters -->
+        <section class="letters section">
+
+            <p class="small-text">WORDS FROM THE HEART</p>
+
+            <h2>Letters to You</h2>
+
+            <div class="letter-card">
+
+                <div class="letter-icon">💌</div>
+
+                <h3>A Letter From My Heart</h3>
+
+                <p>
+                    There are so many words I wish I could tell you.
+                    Some memories are too precious to forget.
+                    You will always have a special place in my heart.
+                </p>
+
+                <span>With Love, Always ♡</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Section -->
+        <section class="final-section">
+
+            <div class="final-content">
+
+                <div class="final-heart">♡</div>
+
+                <h2>Until We Meet Again</h2>
+
+                <p>
+                    Time may pass, seasons may change,
+                    but beautiful memories will always remain.
+                </p>
+
+                <h3>A Love Beyond Time</h3>
+
+                <span>Forever in My Heart ♡</span>
+
+            </div>
+
+        </section>
+
+        
+<!-- OUR UNIVERSE SECTION -->
+
+<section class="universe-section" id="universe">
+
+    <div class="universe-heading">
+        <span>Beyond The Stars</span>
+        <h2>Our Universe 🌌</h2>
+        <p>Some memories shine brighter than the stars.</p>
+    </div>
+
+    <div class="universe-sky">
+
+        <div class="moon"></div>
+
+        <div class="stars-container">
+
+            <span class="memory-star" data-message="You are my first love of my life.">★</span>
+
+            <span class="memory-star" data-message="Some moments are too precious to forget.">★</span>
+
+            <span class="memory-star" data-message="Your memories will always shine in my heart.">★</span>
+
+            <span class="memory-star" data-message="Thank you for imporve my life.">★</span>
+
+            <span class="memory-star" data-message="Distance cannot erase the memories we shared.">★</span>
+
+            <span class="memory-star" data-message="You will always have a special place in my heart.">★</span>
+
+            <span class="memory-star" data-message="Some memories last forever.">★</span>
+
+            <span class="memory-star" data-message="A beautiful chapter of my life.">★</span>
+
+        </div>
+
+        <div class="universe-message" id="universeMessage">
+            <span id="starMessage">
+                Touch a star to discover a memory ✨
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SPECIAL DATES TIMELINE -->
+
+<section class="timeline-section" id="timeline">
+
+    <div class="timeline-heading">
+        <span>Moments We Cherish</span>
+        <h2>Our Beautiful Timeline 🌷</h2>
+        <p>Every date holds a memory close to my heart.</p>
+    </div>
+
+    <div class="timeline-container">
+
+        <!-- MEMORY 1 -->
+        <div class="timeline-item">
+            <div class="timeline-dot">♡</div>
+
+            <div class="timeline-card">
+                <span class="timeline-date">A Special Day</span>
+                <h3>The Beginning 🌸</h3>
+                <p>
+                    A beautiful beginning of a memorable chapter.
+                </p>
+
+                <button class="timeline-btn">Read Memory</button>
+
+                <div class="timeline-details">
+                    <p>
+                        the beginning always best 08.13 never forgetable memory i lay in your sholder in sleep
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMORY 2 -->
+        <div class="timeline-item">
+            <div class="timeline-dot">♡</div>
+
+            <div class="timeline-card">
+                <span class="timeline-date">A Beautiful Moment</span>
+                <h3>Our Happy Memories 💗</h3>
+                <p>
+                    Little moments that became unforgettable memories.
+                </p>
+
+                <button class="timeline-btn">Read Memory</button>
+
+                <div class="timeline-details">
+                    <p>
+                        first kiss is never forgetable so 05.18 most shy and happy moment
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMORY 3 -->
+        <div class="timeline-item">
+            <div class="timeline-dot">♡</div>
+
+            <div class="timeline-card">
+                <span class="timeline-date">A Day to Remember</span>
+                <h3>A Special Memory 🌹</h3>
+                <p>
+                    A memory that time can never erase.
+                </p>
+
+                <button class="timeline-btn">Read Memory</button>
+
+                <div class="timeline-details">
+                    <p>
+                        it's was my birthday your gifts are my bless
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+        <footer>
+            Made with Love ♡
+            <br>
+            A Memory That Lives Forever.
+        </footer>
+
+    </main>
+
+
+    <!-- Floating Effects -->
+    <div id="effects"></div>
+
+
+    <!-- Image Viewer -->
+    <div id="imageViewer">
+        <span id="closeViewer">×</span>
+        <img id="viewerImage" src="" alt="Memory">
+    </div>
+
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="script.js"></script>
+
+    <section class="love-letter-section" id="love-letter">
+
+    <div class="letter-heading">
+        <span>A Message From My Heart</span>
+        <h2>A Letter For You 💌</h2>
+        <p>There are words that will always remain in my heart.</p>
+    </div>
+
+    <div class="letter-envelope" id="letterEnvelope">
+        <div class="envelope-back"></div>
+
+        <div class="letter-paper" id="letterPaper">
+            <h2>My Dearest ❤️</h2>
+
+            <p>
+                nan eappavume unna love panni nan 
+                aana nan una viddathukku kaaranam
+                nee keadda unoda viruppathukkaka
+                than nan veanam endu sonnen
+            </p>
+
+            <p>
+                una thirumpi pakkum poothellam nee enakanaval thaane apdi irunthum 
+                ean enoda searama poona endra eakkam thaan irukkum
+                una love panna maari nan yarayum love panna thilla 
+                pannavum mudiyaathu
+            </p>
+
+            <p>
+                nee ipdi oru mudivu thaan eaduppa endu therinchiruntha unda kaallla vilunthu 
+                endaaalum ennodaye irukka vachchiruppen LOVE YOU SO MUCH
+            </p>
+
+            <h3>Forever in my heart ❤️</h3>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-heart">♥</div>
+    </div>
+
+    <button id="openLetterBtn" class="letter-button">
+        Open My Letter 💌
+    </button>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
