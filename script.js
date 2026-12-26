@@ -559,3 +559,10 @@ async function deletePhoto(fileName) {
 // INITIAL LOAD
 
 loadGallery();
+
+
+const SUPABASE_URL =
+"https://nwtiheywttxueqymffom.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QSJDBLVZarnWb8SXaWB5mw_7cjsl057";
