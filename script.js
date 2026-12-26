@@ -369,8 +369,15 @@ timelineButtons.forEach((button) => {
 });
 
 
-const SUPABASE_URL = "YOUR_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+// ===================================
+// SUPABASE - FOREVER GALLERY
+// ===================================
+
+const SUPABASE_URL =
+"https://nwtiheywttxueqymffom.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QSJDBLVZarnWb8SXaWB5mw_7cjsl057";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -384,17 +391,15 @@ const BUCKET = "forever-gallery";
 
 async function adminLogin() {
 
-    const password =
-        document.getElementById("adminPassword").value;
+    const password = document.getElementById("adminPassword").value;
 
-    const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-            email: "admin@example.com",
-            password: password
-        });
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: "sarujan0521saru@gmail.com",
+        password: password
+    });
 
     if (error) {
-        alert("Incorrect Password!");
+        alert("Login failed: " + error.message);
         return;
     }
 
@@ -404,7 +409,6 @@ async function adminLogin() {
     document.getElementById("adminPassword").style.display = "none";
 
     alert("Welcome Admin ❤️");
-
     loadGallery();
 }
 
@@ -413,7 +417,12 @@ async function adminLogin() {
 
 async function adminLogout() {
 
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
 
     document.getElementById("uploadArea").style.display = "none";
     document.getElementById("logoutBtn").style.display = "none";
@@ -424,36 +433,36 @@ async function adminLogout() {
 }
 
 
-// LOAD PHOTOS
+// LOAD GALLERY
 
 async function loadGallery() {
 
     const gallery = document.getElementById("photoGallery");
+
+    if (!gallery) return;
+
     gallery.innerHTML = "";
 
-    const { data: files, error } =
-        await supabaseClient.storage
-            .from(BUCKET)
-            .list("", { limit: 1000 });
+    const { data: files, error } = await supabaseClient
+        .storage.from(BUCKET)
+        .list("", { limit: 1000 });
 
     if (error) {
-        console.error(error);
+        console.error(error.message);
         return;
     }
 
-    const { data: authData } =
-        await supabaseClient.auth.getUser();
+    const { data: authData } = await supabaseClient.auth.getUser();
 
     const isAdmin = !!authData.user;
 
     files
-        .filter(file => file.name && !file.name.startsWith("."))
+        .filter(file => file.name && file.metadata)
         .forEach(file => {
 
-            const { data } =
-                supabaseClient.storage
-                    .from(BUCKET)
-                    .getPublicUrl(file.name);
+            const { data } = supabaseClient
+                .storage.from(BUCKET)
+                .getPublicUrl(file.name);
 
             const card = document.createElement("div");
             card.className = "photo-card";
@@ -466,6 +475,7 @@ async function loadGallery() {
             card.appendChild(img);
 
             if (isAdmin) {
+
                 const deleteBtn = document.createElement("button");
                 deleteBtn.className = "delete-photo";
                 deleteBtn.textContent = "Delete";
@@ -492,11 +502,10 @@ async function uploadImages() {
         return;
     }
 
-    const { data: authData } =
-        await supabaseClient.auth.getUser();
+    const { data: authData } = await supabaseClient.auth.getUser();
 
     if (!authData.user) {
-        alert("Admin login required!");
+        alert("Please login first!");
         return;
     }
 
@@ -505,12 +514,11 @@ async function uploadImages() {
         if (!file.type.startsWith("image/")) continue;
 
         const safeName =
-            `${Date.now()}-${crypto.randomUUID()}`;
+            `${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
-        const { error } =
-            await supabaseClient.storage
-                .from(BUCKET)
-                .upload(safeName, file);
+        const { error } = await supabaseClient
+            .storage.from(BUCKET)
+            .upload(safeName, file);
 
         if (error) {
             alert("Upload failed: " + error.message);
@@ -529,40 +537,46 @@ async function uploadImages() {
 
 async function deletePhoto(fileName) {
 
-    const { data: authData } =
-        await supabaseClient.auth.getUser();
+    const { data: authData } = await supabaseClient.auth.getUser();
 
     if (!authData.user) {
         alert("Admin login required!");
         return;
     }
 
-    if (!confirm("Are you sure you want to delete this photo?")) {
-        return;
-    }
+    if (!confirm("Delete this memory photo?")) return;
 
-    const { error } =
-        await supabaseClient.storage
-            .from(BUCKET)
-            .remove([fileName]);
+    const { error } = await supabaseClient
+        .storage.from(BUCKET)
+        .remove([fileName]);
 
     if (error) {
         alert(error.message);
         return;
     }
 
-    alert("Photo deleted!");
+    alert("Photo deleted ❤️");
     loadGallery();
 }
 
 
-// INITIAL LOAD
+// INITIALIZE GALLERY
 
-loadGallery();
+async function initializeGallery() {
 
+    const { data } = await supabaseClient.auth.getUser();
 
-const SUPABASE_URL =
-"https://nwtiheywttxueqymffom.supabase.co";
+    if (data.user) {
 
-const SUPABASE_KEY =
-"sb_publishable_QSJDBLVZarnWb8SXaWB5mw_7cjsl057";
+        document.getElementById("uploadArea").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("adminPassword").style.display = "none";
+    }
+
+    loadGallery();
+}
+
+initializeGallery();
+
+console.log("A Love Beyond Time - Gallery Connected ❤️");
